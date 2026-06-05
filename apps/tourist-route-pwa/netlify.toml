@@ -1,0 +1,19 @@
+# Netlify 설정 — 정적 PWA (빌드 단계 없음)
+# 대시보드 연결 시 Base directory를 apps/tourist-route-pwa 로 지정하면
+# 이 파일이 자동 적용됩니다.
+
+[build]
+  publish = "."
+  command = ""
+
+# 서비스 워커는 항상 최신본을 받아 업데이트가 즉시 반영되도록 캐시하지 않음
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# 매니페스트 MIME 타입 보장
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
