@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+		/>
+		<title>관광 동선 플래너</title>
+		<meta name="description" content="장소명을 입력하면 구글맵에서 좌표를 찾아 구간별 관광 동선을 보여주는 PWA" />
+
+		<!-- PWA -->
+		<link rel="manifest" href="./manifest.webmanifest" />
+		<meta name="theme-color" content="#2563eb" />
+
+		<!-- iOS 홈 화면 앱 -->
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="동선플래너" />
+		<link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
+		<link rel="icon" type="image/png" href="./icons/icon-192.png" />
+
+		<link rel="stylesheet" href="./styles.css" />
+	</head>
+	<body>
+		<div id="map"></div>
+
+		<!-- 상단 헤더 -->
+		<header class="app-header">
+			<div class="title">
+				<span class="logo">🧭</span>
+				<span>관광 동선 플래너</span>
+			</div>
+			<button id="settingsBtn" class="icon-btn" aria-label="설정" title="설정">⚙️</button>
+		</header>
+
+		<!-- 하단 시트: 구간 입력 -->
+		<section id="sheet" class="sheet">
+			<div class="sheet-handle" id="sheetHandle"><span></span></div>
+
+			<div class="sheet-body">
+				<div class="mode-row" role="tablist" aria-label="이동 수단">
+					<button class="mode active" data-mode="WALKING">🚶 도보</button>
+					<button class="mode" data-mode="DRIVING">🚗 자동차</button>
+					<button class="mode" data-mode="TRANSIT">🚆 대중교통</button>
+					<button class="mode" data-mode="BICYCLING">🚲 자전거</button>
+				</div>
+
+				<div id="stops" class="stops"></div>
+
+				<button id="addStop" class="add-stop">+ 장소 추가</button>
+
+				<div class="actions">
+					<button id="routeBtn" class="primary">동선 보기</button>
+					<button id="clearBtn" class="ghost" title="모두 지우기">초기화</button>
+				</div>
+
+				<div id="summary" class="summary" hidden></div>
+
+				<a id="openGmaps" class="gmaps-link" hidden target="_blank" rel="noopener"
+					>구글맵 앱에서 길찾기 열기 ↗</a
+				>
+			</div>
+		</section>
+
+		<!-- 설정 / API 키 모달 -->
+		<div id="modal" class="modal" hidden>
+			<div class="modal-card">
+				<h2>구글맵 API 키</h2>
+				<p class="hint">
+					이 앱은 구글맵으로 장소 좌표를 찾고 동선을 그립니다. 사용하려면 본인의 Google Maps
+					API 키가 필요합니다. 키는 이 기기에만 저장됩니다(서버 전송 없음).
+				</p>
+				<ol class="hint steps">
+					<li>
+						<a href="https://console.cloud.google.com/google/maps-apis/credentials" target="_blank" rel="noopener"
+							>Google Cloud Console</a
+						>에서 API 키 발급
+					</li>
+					<li><b>Maps JavaScript API</b>, <b>Places API</b>, <b>Directions API</b>, <b>Geocoding API</b> 사용 설정</li>
+					<li>아래에 키를 붙여넣기</li>
+				</ol>
+				<input
+					id="apiKeyInput"
+					type="text"
+					inputmode="text"
+					autocomplete="off"
+					placeholder="AIza... 형식의 API 키"
+				/>
+				<div class="modal-actions">
+					<button id="saveKey" class="primary">저장하고 시작</button>
+					<button id="closeModal" class="ghost">닫기</button>
+				</div>
+				<p id="keyError" class="error" hidden></p>
+			</div>
+		</div>
+
+		<!-- 로딩 / 토스트 -->
+		<div id="toast" class="toast" hidden></div>
+
+		<script src="./app.js"></script>
+	</body>
+</html>

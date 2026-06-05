@@ -1,0 +1,18 @@
+{
+	"name": "관광 동선 플래너",
+	"short_name": "동선플래너",
+	"description": "장소명을 입력하면 구글맵에서 좌표를 찾아 구간별 관광 동선을 보여주는 앱",
+	"lang": "ko",
+	"start_url": "./index.html",
+	"scope": "./",
+	"display": "standalone",
+	"orientation": "portrait",
+	"background_color": "#0b1220",
+	"theme_color": "#2563eb",
+	"categories": ["travel", "navigation", "maps"],
+	"icons": [
+		{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+		{ "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}
